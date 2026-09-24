@@ -66,9 +66,9 @@ const SuccessRate = () => {
             Arpit Test Tube Baby Centre
           </h1>
           <div className="p-2 text-justify">
-            The success rate of Arpit Test Tube Baby Centre is over 65% due to
+            The success rate of Arpit Test Tube Baby Centre is High due to
             the long experience of the medical team, being pioneers in
-            infertility and IVF treatment, for the last 25 years we have been at
+            infertility and IVF treatment, for the last 27 years we have been at
             the forefront of helping couples achieve their dreams of parenthood
             with regular upgradation of newer technologies. It's not just about
             providing medical assistance but also offering hope and support to
