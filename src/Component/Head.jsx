@@ -1,20 +1,13 @@
 import React, { useEffect, useState } from "react";
-// import { Link } from "react-router-dom";
-// import banner06 from "../assets/banner06.png";
-// import Banner02Final from "../assets/Banner02Final.png";
-// import BannerFinal from "../assets/";
-// import qqwqq from "../assets/Banners/qqwqq.jpg";
 import "aos/dist/aos.css";
-import BannerMain from "../assets/Heros/BannerMain.webp";
-import qwq from "../assets/Heros/qwq.webp";
 import FirstBanner from "../assets/Heros/FirstBanner.webp";
 import "../Style/Style.css";
 
 const Head = () => {
   const images = [
     FirstBanner,
-    qwq, 
-    BannerMain,
+    // qwq, 
+    // BannerMain,
   ];
   const [currentIndex, setCurrentIndex] = useState(0);
 

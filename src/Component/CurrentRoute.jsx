@@ -1,6 +1,6 @@
 import { useLocation, Link } from "react-router-dom";
 import { IoMdHome } from "react-icons/io";
-import BackCover1 from '../assets/BackCover1.png'
+import BreadCrumb from '../assets/BreadCrumb.jpg'
 const CurrentRoute = () => {
   const location = useLocation();
   const pathnames = location.pathname.split("/").filter(Boolean); // removes empty string from split
@@ -24,7 +24,8 @@ const CurrentRoute = () => {
           const name = segment.replace(/-/g, " ").replace(/\b\w/g, l => l.toUpperCase());
 
           return (
-            <span key={path} className="flex items-center md:text-2xl space-x-1">
+            <span key={path} className="flex items-center md:text-2xl space-x-1 " >
+              <img src={BreadCrumb} alt="" className='' />
               <span>/</span>
               {isLast ? (
                 <span className="font-semibold">{name}</span>

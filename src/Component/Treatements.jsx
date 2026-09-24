@@ -104,9 +104,9 @@ const Treatements = () => {
         </div>
       </div>
     </section>
-    <div className="w-full md:px-2 py-28 bg-rose-800">
+    {/* <div className="w-full md:px-2 py-28 bg-rose-800">
       <VideoOfCentre />
-    </div>
+    </div> */}
   </>
   );
 };

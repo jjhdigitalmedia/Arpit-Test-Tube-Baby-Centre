@@ -1,97 +1,18 @@
-import React from 'react'
 import { useState, useEffect } from 'react';
-import DrBANSAL from '../assets//DrBANSAL.jpg';
-import DrVandana from '../assets/DrVandana.jpg';
-import DrBansalPic from '../assets/IVFTeamPic/DrBansalPic.jpg';
 import DrVandanaPic from '../assets/IVFTeamPic/DrVandanaPic.jpg';
 import DrArpitPic from '../assets/IVFTeamPic/DrArpitPic.png';
 import DrAnjulaPic from '../assets/IVFTeamPic/DrAnjulaPic.png';
 import DrHarshitPic from '../assets/IVFTeamPic/DrHarshitPic.jpg';
 import DrSakshiPic from '../assets/IVFTeamPic/DrSakshiPic.jpg';
-import BosePic from '../assets/IVFTeamPic/BosePic.png';
 import DrShipraPic from '../assets/IVFTeamPic/DrShipraPic.jpg';
 import MrsMamtaPic from '../assets/IVFTeamPic/MrsMamtaPic.jpg';
-import gallery01 from '../assets/Gallery/gallery01.jpg';
-import qqq1 from '../assets/Banners/qqq1.jpg';
+// import qqq1 from '../assets/Banners/qqq1.jpg';
 import { Helmet } from "react-helmet";
 import Gallery from './Gallery.jsx'
 import { motion, AnimatePresence } from 'framer-motion';
-
-
-
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 
-
-
-
-// const pics = [
-//     {
-//         photo: DrBANSAL,
-//         name: 'Late Dr. AK Bansal',
-//         qualification: 'M.B.B.S., MS, FAIS, FCGP, FIAGES',
-//         desg: 'Founder',
-
-//     },
-//     {
-//         photo: DrVandana,
-//         name: 'Dr Vandan Bansal',
-//         qualification: 'MS, D.Phil (Gold Medalist), DGO, FCGP',
-//         desg: 'Director',
-
-//     },
-//     {
-//         photo: DrArpitPic,
-//         name: 'Dr Arpit Bansal',
-//         qualification: 'MBBS, MS, FMAS, FCS',
-//         desg: 'Director',
-
-//     },
-//     {
-//         photo: DrAnjulaPic,
-//         name: 'Dr Anjula Sahay',
-//         qualification: 'MBBS, DGO, FCPS',
-//         desg: 'IVF Counselor',
-
-//     },
-//     {
-//         photo: gallery01,
-//         name: 'Mrs. Mamta Tiwari',
-//         qualification: 'M.Sc. (Medical Micro Biology)',
-//         desg: 'IVF Counselor',
-
-//     },
-//     {
-//         photo: BosePic,
-//         name: 'Mr Saugat Bose',
-//         qualification: 'M.Sc. (Biochemistry)',
-//         desg: 'Embryologist',
-
-//     },
-//     {
-//         photo: gallery01,
-//         name: 'Dr Harshit Bansal',
-//         qualification: 'Photo booth  jianbing microdosing tousled waistcoat',
-//         desg: 'slk',
-
-//     },
-//     {
-//         photo: gallery01,
-//         name: 'Dr Sakshi Bansal',
-//         qualification: 'slkg',
-//         desg: 'slk',
-
-//     },
-//     {
-//         photo: gallery01,
-//         name: 'Dr Zainab',
-//         qualification: 'slkg',
-//         desg: 'slk',
-
-//     }
-// ]
 
 const IVFteam = () => {
     return (
@@ -124,12 +45,10 @@ export default IVFteam;
 const CardDemo = () => {
     // Example card data
     const cardData = [
-        { id: 6, photo: DrBansalPic, title: 'Late Dr. Ashwini Kumar Bansal', description: 'M.B.B.S., MS, FAIS, FCGP, FIAGES', Knowmore: 'Founder' },
         { id: 1, photo: DrVandanaPic, title: 'Dr. Vandana Bansal', description: 'MS, D.Phil (Gold Medalist), DGO, FCGP', Knowmore: 'Director' },
         { id: 3, photo: DrArpitPic, title: 'Dr. Arpit Bansal', description: 'MBBS, MS, FMAS, FCS', Knowmore: 'Director' },
         { id: 2, photo: MrsMamtaPic, title: 'Mrs. Mamta Tiwari', description: 'M.Sc. (Medical Micro Biology)', Knowmore: 'IVF Counselor' },
         { id: 4, photo: DrAnjulaPic, title: 'Dr. Anjula Sahay', description: 'MBBS, DGO, FCPS', Knowmore: 'IVF Counselor' },
-        { id: 5, photo: BosePic, title: 'Mr. Saugat Bose', description: 'M.Sc. (Biochemistry)', Knowmore: 'Embryologist' },
         { id: 6, photo: DrHarshitPic, title: 'Dr Harshit Bansal', description: 'MBBS NAMC | MD Radio Diagnosis (UCMS)', Knowmore: 'Know more...' },
         { id: 6, photo: DrSakshiPic, title: 'Dr Sakshi Bansal', description: 'MBBS MD (Paediatrics)', Knowmore: 'Know more...' },
         { id: 6, photo: DrShipraPic, title: 'Dr Shipra', description: '.........', Knowmore: 'Know more...' },
@@ -156,11 +75,11 @@ const CardDemo = () => {
 
     return (
         <>
-            <img
+            {/* <img
                 src={qqq1}
                 alt='ghfhfg'
                 className="w-full h-auto object-cover rounded-lg sm:-mb-72"
-            />
+            /> */}
             <div className="container mx-auto -mt-20 py-8">
                 <div className="flex overflow-hidden">
                     {/* Cards */}
@@ -218,12 +137,10 @@ const CardDemo = () => {
 }
 
  const cards = [
-        { id: 6, photo: DrBansalPic, title: 'Late Dr. Ashwini Kumar Bansal', description: 'M.B.B.S., MS, FAIS, FCGP, FIAGES', Knowmore: 'Founder' },
         { id: 1, photo: DrVandanaPic, title: 'Dr. Vandana Bansal', description: 'MS, D.Phil (Gold Medalist), DGO, FCGP', Knowmore: 'Director' },
         { id: 3, photo: DrArpitPic, title: 'Dr. Arpit Bansal', description: 'MBBS, MS, FMAS, FCS', Knowmore: 'Director' },
         { id: 2, photo: MrsMamtaPic, title: 'Mrs. Mamta Tiwari', description: 'M.Sc. (Medical Micro Biology)', Knowmore: 'IVF Counselor' },
         { id: 4, photo: DrAnjulaPic, title: 'Dr. Anjula Sahay', description: 'MBBS, DGO, FCPS', Knowmore: 'IVF Counselor' },
-        { id: 5, photo: BosePic, title: 'Mr. Saugat Bose', description: 'M.Sc. (Biochemistry)', Knowmore: 'Embryologist' },
         { id: 6, photo: DrHarshitPic, title: 'Dr Harshit Bansal', description: 'MBBS NAMC | MD Radio Diagnosis (UCMS)', Knowmore: 'Know more...' },
         { id: 6, photo: DrSakshiPic, title: 'Dr Sakshi Bansal', description: 'MBBS MD (Paediatrics)', Knowmore: 'Know more...' },
         { id: 6, photo: DrShipraPic, title: 'Dr Shipra', description: '.........', Knowmore: 'Know more...' },

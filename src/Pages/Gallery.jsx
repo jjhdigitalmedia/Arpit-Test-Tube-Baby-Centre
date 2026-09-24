@@ -3,7 +3,7 @@ import gallery02 from '../assets/Gallery/gallery02.jpg';
 import gallery03 from '../assets/Gallery/gallery03.jpg';
 import gallery04 from '../assets/Gallery/gallery04.jpg';
 import gallery05 from '../assets/Gallery/gallery05.jpg';
-import gallery06 from '../assets/Gallery/gallery06.jpg';
+// import gallery06 from '../assets/Gallery/gallery06.jpg';
 import A013 from '../assets/Gallery/A013.jpg';
 import B02 from '../assets/Gallery/B02.jpg';
 import gallery09 from '../assets/Gallery/gallery09.png';
@@ -63,9 +63,9 @@ const Gallery = () => {
                             <div class="md:p-2 p-1 w-1/2">
                                 <img alt="gallery" class="w-full object-cover h-full object-center block" src={gallery11} />
                             </div>
-                            <div class="md:p-2 p-1 w-1/2">
+                            {/* <div class="md:p-2 p-1 w-1/2">
                                 <img alt="gallery" class="w-full object-cover h-full object-center block" src={gallery06} />
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                 </div>

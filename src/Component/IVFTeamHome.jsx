@@ -284,15 +284,14 @@ import DrArpitPic from '../assets/IVFTeamPic/DrArpitPic.png';
 import DrAnjulaPic from '../assets/IVFTeamPic/DrAnjulaPic.png';
 import DrHarshitPic from '../assets/IVFTeamPic/DrHarshitPic.jpg';
 import DrSakshiPic from '../assets/IVFTeamPic/DrSakshiPic.jpg';
-import BosePic from '../assets/IVFTeamPic/BosePic.png';
 import DrShipraPic from '../assets/IVFTeamPic/DrShipraPic.jpg';
 import MrsMamtaPic from '../assets/IVFTeamPic/MrsMamtaPic.jpg';
-import DrBansalPic from '../assets/IVFTeamPic/DrBansalPic.jpg';
+
 
 import { useState, useEffect, useRef } from "react";
 
 const data = [
-  { id: 6, img: DrBansalPic, title: 'Late Dr. Ashwini Kumar Bansal', desc: 'M.B.B.S., MS, FAIS, FCGP, FIAGES' },
+  // { id: 6, img: DrBansalPic, title: 'Late Dr. Ashwini Kumar Bansal', desc: 'M.B.B.S., MS, FAIS, FCGP, FIAGES' },
   { id: 1, img: DrVandanaPic, title: 'Dr. Vandana Bansal', desc: 'MS, D.Phil (Gold Medalist), DGO, FCGP' },
   { id: 3, img: DrArpitPic, title: 'Dr. Arpit Bansal', desc: 'MBBS, MS, FMAS, FCS' },
   { id: 2, img: MrsMamtaPic, title: 'Mrs. Mamta Tiwari', desc: 'M.Sc. (Medical Micro Biology)' },
@@ -300,9 +299,6 @@ const data = [
   { id: 6, img: DrSakshiPic, title: 'Dr Sakshi Bansal', desc: 'MBBS MD (Paediatrics)' },
   { id: 6, img: DrHarshitPic, title: 'Dr Harshit Bansal', desc: 'MBBS NAMC | MD Radio Diagnosis (UCMS)' },
   { id: 6, img: DrShipraPic, title: 'Dr Shipra Verma', desc: 'MD, CGO, OBS & Gynae' },
-  { id: 6, img: DrSakshiPic, title: 'Dr Sakshi Bansal', desc: 'MBBS MD (Paediatrics)' },
-  { id: 6, img: DrShipraPic, title: 'Dr Shipra Verma', desc: '.........' },
-  { id: 6, img: DrShipraPic, title: 'Dr Shipra Verma', desc: '.........' },
 ];
 
 export default function IVFTeamHome() {
@@ -373,8 +369,8 @@ export default function IVFTeamHome() {
       >
         {!isMobile && (
           <>
-            <button onClick={prev} className="absolute left-10 z-20 bg-rose-700 bg-white w-12 h-12 rounded-full shadow-lg">❮</button>
-            <button onClick={next} className="absolute right-10 z-20 bg-rose-700 bg-white w-12 h-12 rounded-full shadow-lg">❯</button>
+            <button onClick={prev} className="absolute left-10 z-20 bg-rose-700 bg-white/80 w-12 h-12 rounded-full shadow-lg">❮</button>
+            <button onClick={next} className="absolute right-10 z-20 bg-rose-700 bg-white/80 w-12 h-12 rounded-full shadow-lg">❯</button>
           </>
         )}
 

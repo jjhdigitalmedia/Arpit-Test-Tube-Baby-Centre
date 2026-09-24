@@ -263,7 +263,7 @@ import SuccessRate from './Pages/SuccessRate.jsx'
 // import BookAppointment from './Component/BookAppointment.jsx'
 import Gallery from './Pages/Gallery.jsx'
 import BookYourAppointment from './Pages/BookYourAppointment.jsx'
-import PatientReviewVideo from './Pages/Rewards/PatientReviewVideo.jsx'
+// import PatientReviewVideo from './Pages/Rewards/PatientReviewVideo.jsx'
 import GuestSpeaker from './Pages/Rewards/GuestSpeaker.jsx'
 import NewsPaperCutting from './Pages/NewsPaperCutting.jsx'
 import AboutDrVandanaBansal from './Pages/AboutUs/AboutDrVandanaBansal.jsx'
@@ -283,7 +283,6 @@ import DiagnosticVideoLaparoscopyHysteroscopy from './Pages/TestsAndEvaluation/D
 import MaleInfertilitySurgeries from './Pages/TestsAndEvaluation/MaleInfertilitySurgeries.jsx'
 import PRPTreatment from './Pages/TestsAndEvaluation/PRPTreatment.jsx'
 import StemCellTherapy from './Pages/TestsAndEvaluation/StemCellTherapy.jsx'
-// import Treatements from './Component/Treatements.jsx'
 import EmbryoBanking from './Pages/Treatments/EmbryoBanking.jsx'
 import HSGSSG from './Pages/TestsAndEvaluation/HSGSSG.jsx'
 import NotFound from './Pages/NotFound.jsx'
@@ -291,6 +290,7 @@ import AllTreatments from './Pages/Treatments/AllTreatments.jsx'
 import LandingPage from './Compaign/LandingPage.jsx'
 import TermsAndConditions from './Pages/TermsAndCondition.jsx'
 import PrivacyPolicy from './Pages/PrivacyPolicy.jsx'
+// import Treatements from './Component/Treatements.jsx'
 
 
 const router = createBrowserRouter([
@@ -343,11 +343,11 @@ const router = createBrowserRouter([
         element: <GuestSpeaker />,
         children: []
       },
-      {
-        path: 'patients-review',
-        element: <PatientReviewVideo />,
-        children: []
-      },
+      // {
+      //   path: 'patients-review',
+      //   element: <PatientReviewVideo />,
+      //   children: []
+      // },
       {
         path: 'ivf-lab',
         element: <IVFLab />,

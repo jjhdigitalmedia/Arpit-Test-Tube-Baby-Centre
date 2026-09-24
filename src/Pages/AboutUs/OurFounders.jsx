@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import AboutDrVandanaBansal from './AboutDrVandanaBansal';
-import DrVandana from '../../assets/DrVandana.jpg'
 import { FaFacebook, FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { GiVideoConference } from "react-icons/gi";
 import { GrWorkshop } from "react-icons/gr";
@@ -11,6 +9,8 @@ import { LiaAwardSolid } from "react-icons/lia";
 import { AiOutlineGlobal } from "react-icons/ai";
 import { AiOutlineProfile } from "react-icons/ai";
 import { Helmet } from "react-helmet";
+import AboutDrVandanaBansal from './AboutDrVandanaBansal';
+// import DrVandana from '../../assets/DrVandana.jpg'
 
 const OurFounders = () => {
   const [data, setdata] = useState('')
@@ -28,7 +28,7 @@ const OurFounders = () => {
         {/* <About /> */}
         <div className="container mx-auto flex px-3 md:flex-row flex-col items-center">
           <div className="pt-5 pb-0 md:w-96 w-5/6 ">
-            <img className=" object-cover object-center roundedxl w-96" alt="hero" src={DrVandana} />
+            <img className=" object-cover object-center roundedxl w-96" alt="hero" src={AboutDrVandanaBansal} />
           </div>
           <div className="lg:flex-grow md:rounded-r-2xl my-2 md:w-1/2 py-3 pr-1 md:bg-rose-50 lg:pl-8 md:pl-8 flex flex-col md:items-start text-center md:text-left items-center ">
             <h1 className="title-font sm:text-3xl text-2xl md:mb-2 font-medium text-black"> Dr. Vandana Bansal
