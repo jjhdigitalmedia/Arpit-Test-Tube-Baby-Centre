@@ -279,6 +279,7 @@
 //     img: "https://via.placeholder.com/400x250"
 //   }
 // ];
+
 import DrVandanaPic from '../assets/IVFTeamPic/DrVandanaPic.jpg';
 import DrArpitPic from '../assets/IVFTeamPic/DrArpitPic.png';
 import DrAnjulaPic from '../assets/IVFTeamPic/DrAnjulaPic.png';
@@ -287,152 +288,335 @@ import DrSakshiPic from '../assets/IVFTeamPic/DrSakshiPic.jpg';
 import DrShipraPic from '../assets/IVFTeamPic/DrShipraPic.jpg';
 import MrsMamtaPic from '../assets/IVFTeamPic/MrsMamtaPic.jpg';
 
-
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from 'react';
 
 const data = [
-  // { id: 6, img: DrBansalPic, title: 'Late Dr. Ashwini Kumar Bansal', desc: 'M.B.B.S., MS, FAIS, FCGP, FIAGES' },
-  { id: 1, img: DrVandanaPic, title: 'Dr. Vandana Bansal', desc: 'MS, D.Phil (Gold Medalist), DGO, FCGP' },
-  { id: 3, img: DrArpitPic, title: 'Dr. Arpit Bansal', desc: 'MBBS, MS, FMAS, FCS' },
-  { id: 2, img: MrsMamtaPic, title: 'Mrs. Mamta Tiwari', desc: 'M.Sc. (Medical Micro Biology)' },
-  { id: 4, img: DrAnjulaPic, title: 'Dr. Anjula Sahai', desc: 'MBBS, DGO, FCPS' },
-  { id: 6, img: DrSakshiPic, title: 'Dr Sakshi Bansal', desc: 'MBBS MD (Paediatrics)' },
-  { id: 6, img: DrHarshitPic, title: 'Dr Harshit Bansal', desc: 'MBBS NAMC | MD Radio Diagnosis (UCMS)' },
-  { id: 6, img: DrShipraPic, title: 'Dr Shipra Verma', desc: 'MD, CGO, OBS & Gynae' },
+    {
+        id: 1,
+        img: DrVandanaPic,
+        title: 'Dr. Vandana Bansal',
+        desc: 'MS, D.Phil (Gold Medalist), DGO, FCGP',
+        role: 'Infertility & IVF Specialist',
+    },
+    {
+        id: 2,
+        img: DrArpitPic,
+        title: 'Dr. Arpit Bansal',
+        desc: 'MBBS, MS, FMAS, FCS',
+        role: 'Laparoscopic Surgeon',
+    },
+    {
+        id: 3,
+        img: MrsMamtaPic,
+        title: 'Mrs. Mamta Tiwari',
+        desc: 'M.Sc. (Medical Microbiology)',
+        role: 'IVF Laboratory',
+    },
+    {
+        id: 4,
+        img: DrAnjulaPic,
+        title: 'Dr. Anjula Sahai',
+        desc: 'MBBS, DGO, FCPS',
+        role: 'Senior Gynaecologist',
+    },
+    {
+        id: 5,
+        img: DrSakshiPic,
+        title: 'Dr. Sakshi Bansal',
+        desc: 'MBBS, MD (Paediatrics)',
+        role: 'Paediatrician',
+    },
+    {
+        id: 6,
+        img: DrHarshitPic,
+        title: 'Dr. Harshit Bansal',
+        desc: 'MBBS, MD Radio Diagnosis (UCMS)',
+        role: 'Radiologist',
+    },
+    {
+        id: 7,
+        img: DrShipraPic,
+        title: 'Dr. Shipra Verma',
+        desc: 'MD, CGO, OBS & Gynae',
+        role: 'Gynaecologist',
+    },
 ];
 
 export default function IVFTeamHome() {
-  const [index, setIndex] = useState(0);
-  const [pause, setPause] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [dragging, setDragging] = useState(false);
+    const [index, setIndex] = useState(0);
+    const [pause, setPause] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
+    const [dragging, setDragging] = useState(false);
 
-  const startX = useRef(0);
-  const currentX = useRef(0);
+    const startX = useRef(0);
+    const currentX = useRef(0);
 
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+    // Responsive screen detection
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
 
-  useEffect(() => {
-    if (pause || dragging) return;
+        checkMobile();
 
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % data.length);
-    }, 3000); // 🔥 smoother timing
+        window.addEventListener('resize', checkMobile);
 
-    return () => clearInterval(interval);
-  }, [pause, dragging]);
+        return () => {
+            window.removeEventListener('resize', checkMobile);
+        };
+    }, []);
 
-  const next = () => setIndex((prev) => (prev + 1) % data.length);
-  const prev = () => setIndex((prev) => (prev - 1 + data.length) % data.length);
+    // Automatic carousel
+    useEffect(() => {
+        if (pause || dragging) return;
 
-  const handleStart = (x) => {
-    setDragging(true);
-    startX.current = x;
-  };
+        const interval = setInterval(() => {
+            setIndex((prev) => (prev + 1) % data.length);
+        }, 3500);
 
-  const handleMove = (x) => {
-    if (!dragging) return;
-    currentX.current = x;
-  };
+        return () => clearInterval(interval);
+    }, [pause, dragging]);
 
-  const handleEnd = () => {
-    const diff = startX.current - currentX.current;
-    if (diff > 50) next();
-    else if (diff < -50) prev();
-    setDragging(false);
-  };
+    const next = () => {
+        setIndex((prev) => (prev + 1) % data.length);
+    };
 
-  return (
-    <div className="w-full bg-gradient-to-b from-gry-200 to-whit bg-rose-800 py-20">
+    const prev = () => {
+        setIndex((prev) => (prev - 1 + data.length) % data.length);
+    };
 
-      <h2 className="text-center text-3xl md:text-5xl font-bold text-white mb-14 tracking-wide">
-        Our IVF Team
-      </h2>
+    // Swipe / drag handlers
+    const handleStart = (x) => {
+        setDragging(true);
+        startX.current = x;
+        currentX.current = x;
+    };
 
-      <p className="mx-auto w-4/5 text-justify md:text-center text-white mb-10">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit Lorem ipsum dolor, sit amet consectetur adipisicing elit. Excepturi animi velit provident veniam voluptatibus obcaecati laudantium repellendus. Perspiciatis dolores, fugiat laboriosam incidunt obcaecati voluptates deleniti quis officiis hic culpa possimus? Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ad molestiae corrupti vero dolor repellendus est placeat fuga magnam suscipit. Fuga voluptas veritatis quos, officiis numquam delectus harum odio quidem recusandae.
-      </p>
+    const handleMove = (x) => {
+        if (!dragging) return;
+        currentX.current = x;
+    };
 
-      <div
-        className="relative w-full h-[680px] flex items-center justify-center overflow-hidden"
-        onMouseDown={(e) => handleStart(e.clientX)}
-        onMouseMove={(e) => handleMove(e.clientX)}
-        onMouseUp={handleEnd}
-        onTouchStart={(e) => handleStart(e.touches[0].clientX)}
-        onTouchMove={(e) => handleMove(e.touches[0].clientX)}
-        onTouchEnd={handleEnd}
-      >
-        {!isMobile && (
-          <>
-            <button onClick={prev} className="absolute left-10 z-20 bg-rose-700 bg-white/80 w-12 h-12 rounded-full shadow-lg">❮</button>
-            <button onClick={next} className="absolute right-10 z-20 bg-rose-700 bg-white/80 w-12 h-12 rounded-full shadow-lg">❯</button>
-          </>
-        )}
+    const handleEnd = () => {
+        if (!dragging) return;
 
-        <div
-          className="relative w-full max-w-[1300px] h-[620px] flex items-center justify-center"
-          style={{ perspective: "1000px" }}
-        >
-          {data.map((item, i) => {
-            let position = (i - index + data.length) % data.length;
-            if (position > data.length / 2) position -= data.length;
+        const diff = startX.current - currentX.current;
 
-            const abs = Math.abs(position);
-            if (abs > 5) return null;
+        if (diff > 50) {
+            next();
+        } else if (diff < -50) {
+            prev();
+        }
 
-            const isCenter = position === 0;
+        setDragging(false);
+    };
 
-            return (
-              <div
-                key={i}
-                onMouseEnter={() => setPause(true)}
-                onMouseLeave={() => setPause(false)}
-                className="absolute w-[340px] h-[540px] rounded-2xl p-5 text-white 
-                transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                style={{
-                  transform: `
-                    translateX(${position * 190}px)
-                    translateZ(${-abs * 120}px)
-                    scale(${1 - abs * 0.09})
-                  `,
-                  opacity: 1,
-                  zIndex: position === 0 ? 100 : 50 - abs, // 🔥 no jump
-                  filter: `blur(${abs * 1}px)`,
-                  // background: isCenter ? "#9F1239" : "#BE123C",
-                  background: isCenter ? "#ffffff" : "#FFF1F2",
-                  boxShadow: isCenter
-                    ? "0 25px 60px rgba(0,0,0,0.5)"
-                    : "0 10px 30px rgba(0,0,0,0.25)"
-                }}
-              >
-                <div className={`rounded-xl overflow-hidden mb-4 ${isCenter ? "ring-2 ring-white/20" : ""}`}>
-                  <img
-                    src={item.img}
-                    className="w-full h-[280px] object-cover"
-                  />
+    return (
+        <section className="relative overflow-hidden bg-rose-950 py-16 md:py-24">
+
+            {/* Decorative Background */}
+            <div className="absolute top-0 left-0 w-72 h-72 bg-rose-800/30 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-black/20 rounded-full blur-3xl" />
+
+            <div className="relative z-10">
+
+                {/* Section Heading */}
+                <div className="text-center px-5 mb-10 md:mb-14">
+
+                    <span className="inline-block text-rose-200 text-xs md:text-sm font-semibold uppercase tracking-[0.25em] mb-4">
+                        Expertise You Can Trust
+                    </span>
+
+                    <h2 className="text-3xl md:text-5xl font-semibold text-white tracking-wide">
+                        Our IVF <span className="text-rose-300">Team</span>
+                    </h2>
+
+                    <div className="w-20 h-1 bg-rose-300 rounded-full mx-auto mt-5" />
+
+                    <p className="max-w-3xl mx-auto text-rose-100/80 text-sm md:text-base leading-7 mt-6 text-center">
+                        A dedicated team of experienced specialists and
+                        healthcare professionals working together to
+                        support every step of your fertility journey
+                        with expertise, compassion and care.
+                    </p>
                 </div>
 
-                <h3 className="text-2xl font-semibold text-black tracking-wide">
-                  {item.title}
-                </h3>
+                {/* Carousel */}
+                <div
+                    className="relative w-full h-[570px] md:h-[680px] flex items-center justify-center overflow-hidden select-none touch-pan-y"
+                    onMouseDown={(e) => handleStart(e.clientX)}
+                    onMouseMove={(e) => handleMove(e.clientX)}
+                    onMouseUp={handleEnd}
+                    onMouseLeave={() => {
+                        if (dragging) handleEnd();
+                        setPause(false);
+                    }}
+                    onTouchStart={(e) => handleStart(e.touches[0].clientX)}
+                    onTouchMove={(e) => handleMove(e.touches[0].clientX)}
+                    onTouchEnd={handleEnd}
+                >
 
-                <p className="text-sm opacity-90 text-black mt-2">
-                  {item.desc}
-                </p>
+                    {/* Navigation Buttons */}
+                    <button
+                        type="button"
+                        onClick={prev}
+                        aria-label="Previous team member"
+                        className="hidden md:flex absolute left-8 lg:left-16 z-30 w-12 h-12 items-center justify-center rounded-full bg-white text-rose-900 shadow-lg hover:bg-rose-100 hover:scale-110 transition duration-300"
+                    >
+                        <span className="text-2xl">‹</span>
+                    </button>
 
-                <button className="mt-6 px-6 py-2 bg-rose-800 tex-black rounded-full text-sm hover:scale-105 transition">
-                  Know more
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
+                    <button
+                        type="button"
+                        onClick={next}
+                        aria-label="Next team member"
+                        className="hidden md:flex absolute right-8 lg:right-16 z-30 w-12 h-12 items-center justify-center rounded-full bg-white text-rose-900 shadow-lg hover:bg-rose-100 hover:scale-110 transition duration-300"
+                    >
+                        <span className="text-2xl">›</span>
+                    </button>
+
+                    {/* Cards */}
+                    <div
+                        className="relative w-full max-w-[1400px] h-full flex items-center justify-center"
+                        style={{ perspective: '1200px' }}
+                    >
+                        {data.map((item, i) => {
+                            let position =
+                                (i - index + data.length) % data.length;
+
+                            if (position > data.length / 2) {
+                                position -= data.length;
+                            }
+
+                            const abs = Math.abs(position);
+
+                            if (abs > 3) return null;
+
+                            const isCenter = position === 0;
+
+                            const translateX = isMobile
+                                ? position * 145
+                                : position * 230;
+
+                            const translateZ = -abs * 100;
+
+                            const scale = isMobile
+                                ? 1 - abs * 0.12
+                                : 1 - abs * 0.10;
+
+                            return (
+                                <div
+                                    key={item.id}
+                                    onMouseEnter={() => setPause(true)}
+                                    onMouseLeave={() => setPause(false)}
+                                    className="absolute w-[280px] md:w-[340px] h-[460px] md:h-[540px] rounded-2xl bg-white p-4 md:p-5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                    style={{
+                                        transform: `
+                                            translateX(${translateX}px)
+                                            translateZ(${translateZ}px)
+                                            scale(${scale})
+                                        `,
+                                        opacity: abs > 2 ? 0 : 1,
+                                        zIndex: 20 - abs,
+                                        filter: `blur(${abs * 0.5}px)`,
+                                        boxShadow: isCenter
+                                            ? '0 25px 70px rgba(0,0,0,0.35)'
+                                            : '0 10px 35px rgba(0,0,0,0.18)',
+                                        pointerEvents: abs > 2 ? 'none' : 'auto',
+                                    }}
+                                >
+
+                                    {/* Image */}
+                                    <div className="relative h-[250px] md:h-[300px] overflow-hidden rounded-xl bg-gray-100">
+
+                                        <img
+                                            src={item.img}
+                                            alt={item.title}
+                                            draggable="false"
+                                            className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                                        />
+
+                                        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/40 to-transparent" />
+
+                                        <span className="absolute bottom-3 left-4 text-xs text-white font-medium tracking-wider uppercase">
+                                            IVF Specialist Team
+                                        </span>
+                                    </div>
+
+                                    {/* Card Content */}
+                                    <div className="pt-5 px-1">
+
+                                        <p className="text-xs text-rose-800 font-semibold uppercase tracking-widest mb-2">
+                                            {item.role}
+                                        </p>
+
+                                        <h3 className="text-xl md:text-2xl font-semibold text-gray-900 leading-tight">
+                                            {item.title}
+                                        </h3>
+
+                                        <p className="text-sm text-gray-500 mt-3 leading-6">
+                                            {item.desc}
+                                        </p>
+
+                                        <div className="mt-5 flex items-center gap-2">
+                                            <span className="w-8 h-[2px] bg-rose-800 rounded-full" />
+                                            <span className="text-xs text-gray-400 font-medium">
+                                                Jeevan Jyoti Hospital
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Mobile Navigation */}
+                <div className="flex md:hidden justify-center items-center gap-6 mt-2">
+
+                    <button
+                        type="button"
+                        onClick={prev}
+                        aria-label="Previous team member"
+                        className="w-10 h-10 rounded-full border border-white/30 text-white hover:bg-white hover:text-rose-900 transition"
+                    >
+                        ‹
+                    </button>
+
+                    <div className="flex items-center gap-2">
+                        {data.map((item, i) => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                aria-label={`Show ${item.title}`}
+                                onClick={() => setIndex(i)}
+                                className={`h-2 rounded-full transition-all duration-300 ${
+                                    i === index
+                                        ? 'w-7 bg-rose-300'
+                                        : 'w-2 bg-white/40'
+                                }`}
+                            />
+                        ))}
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={next}
+                        aria-label="Next team member"
+                        className="w-10 h-10 rounded-full border border-white/30 text-white hover:bg-white hover:text-rose-900 transition"
+                    >
+                        ›
+                    </button>
+                </div>
+
+                {/* Footer */}
+                <div className="text-center mt-10 md:mt-14 px-5">
+                    <p className="text-rose-100/70 text-xs md:text-sm tracking-wide">
+                        Dedicated to your health, your family and your future.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    );
 }
