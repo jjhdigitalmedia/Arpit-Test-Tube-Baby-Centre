@@ -161,16 +161,16 @@ const GoogleReviews = () => {
                     {/* Heading and Buttons */}
                     <div>
                         <div className="flex items-center gap-3 mb-4">
-                            <span className="w-7 h-[1px] bg-teal-600" />
+                            <span className="w-7 h-[1px] bg-orange-600" />
 
-                            <span className="text-teal-700 text-xs font-bold uppercase tracking-[0.2em]">
+                            <span className="text-orange-700 text-xs font-bold uppercase tracking-[0.2em]">
                                 Patient Reviews
                             </span>
                         </div>
 
                         <h2 className="text-3xl md:text-4xl lg:text-[44px] leading-tight text-purple-950 font-serif">
                             What patients say{' '}
-                            <span className="italic text-purple-700">
+                            <span className="italic text-rose-900">
                                 on Google
                             </span>
                         </h2>
@@ -181,7 +181,7 @@ const GoogleReviews = () => {
                                 href={googleReviewsLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-purple-800 text-white text-sm font-semibold shadow-lg shadow-purple-900/20 hover:bg-purple-900 hover:-translate-y-0.5 transition duration-300"
+                                className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-rose-900 text-white text-sm font-semibold shadow-lg shadow-purple-900/20 hover:bg-purple-900 hover:-translate-y-0.5 transition duration-300"
                             >
                                 Read all reviews
                             </a>
@@ -190,7 +190,7 @@ const GoogleReviews = () => {
                                 href={writeReviewLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-purple-200 text-purple-950 text-sm font-semibold hover:bg-purple-50 transition duration-300"
+                                className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-gray-200 text-rose-900 text-sm font-semibold hover:bg-purple-50 transition duration-300"
                             >
                                 Write a review
                             </a>

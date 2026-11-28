@@ -1,101 +1,251 @@
-import React from "react";
-import '../Style/Style.css'
-import 'aos/dist/aos.css'
-import '../Style/Style.css'
-import {
-    Accordion,
-    AccordionHeader,
-    AccordionBody,
-} from "@material-tailwind/react";
 
-function Icon({ id, open }) {
-    return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            className={`${id === open ? "rotate-180" : ""} h-5 w-5 transition-transform`}
-        >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-        </svg>
-    );
-}
+import React, { useState } from 'react';
+import '../Style/Style.css';
+import 'aos/dist/aos.css';
+
+import { FaPlus, FaMinus, FaSearch } from 'react-icons/fa';
 
 export function FAQ() {
-    const [open, setOpen] = React.useState(0);
-    const handleOpen = (value) => setOpen(open === value ? 0 : value);
+
+    const [open, setOpen] = useState(1);
+    const [search, setSearch] = useState('');
 
     const qna = [
         {
             i: 1,
             q: 'What is infertility?',
-            ana: 'Infertility is defined as the inability to conceive a child despite trying for one year.'
+            ana: 'Infertility is defined as the inability to conceive despite having regular, unprotected intercourse for a specified period. A fertility evaluation may be considered after 12 months of trying, or earlier depending on age and medical history.'
         },
         {
             i: 2,
-            q: 'Is infertility a womans problem?',
-            ana: 'It is a myth that infertility is always a "womans problem." In 50% of all infertility case male is directly or indirectly responsible (referred to as male factors).'
+            q: "Is infertility a woman's problem?",
+            ana: 'No. Infertility is not exclusively a woman’s problem. Male factors contribute to approximately half of infertility cases, either independently or in combination with female factors. Both partners should be evaluated as part of the fertility assessment.'
         },
         {
             i: 3,
             q: 'What causes infertility in men?',
-            ana: 'Lifestyle can influence the number and quality of a mans sperm. Alcohol and drugs--including marijuana, nicotine, and certain medications--can temporarily reduce sperm quality. Also, environmental toxins, including pesticides and lead, may be to blame for some cases of infertility. The causes of sperm production problems can exist from birth or develop later as a result of severe medical illnesses, including mumps and some sexually transmitted diseases, or from a severe testicle injury, tumor, or other problem. Inability to ejaculate normally can prevent conception, too, and can be caused by many factors, including diabetes, surgery of the prostate gland or urethra, blood pressure medication, or impotence.'
+            ana: 'Several factors can affect male fertility, including low sperm count, poor sperm motility, abnormal sperm morphology, hormonal imbalances, infections, varicocele and genetic conditions. Lifestyle factors such as smoking, excessive alcohol consumption, certain medications and exposure to environmental toxins may also affect sperm quality.'
         },
         {
             i: 4,
             q: 'What causes infertility in women?',
-            ana: 'The other half of explained infertility cases are linked to female problems (called female factors), most commonly ovulation disorders. Without ovulation, eggs are not available for fertilization. Problems with ovulation are signaled by irregular menstrual periods or a lack of periods altogether (called amenorrhea)      Simple lifestyle factors--including stress, diet, or athletic training--can affect a womans hormonal balance.'
+            ana: 'Female infertility can be associated with ovulation disorders, PCOS, diminished ovarian reserve, blocked fallopian tubes, endometriosis, uterine abnormalities and hormonal imbalances. Age and certain lifestyle factors may also influence fertility.'
         },
         {
             i: 5,
             q: 'What is endometriosis?',
-            ana: 'Endometriosis is a condition in which tissue similar to that normally lining the uterus is found outside of the uterus, usually in the ovaries, fallopian tubes, and other pelvic structures. Endometriosis has no single symptom that is diagnostic. Patients with endometriosis may have painful periods, pelvic pain and backache during menses, painful intercourse and infertility.'
+            ana: 'Endometriosis is a condition in which tissue similar to the lining of the uterus grows outside the uterus, commonly involving the ovaries, fallopian tubes and other pelvic structures. Symptoms may include painful periods, chronic pelvic pain, painful intercourse and difficulty conceiving.'
         },
         {
             i: 6,
             q: 'What are uterine fibroids?',
-            ana: 'Uterine fibroids are growth that develop from the cells that make up the muscle of the uterus. Thay are also called leiomyomas or myomas. Uterine fibroids are common, benign growths that occur quite often in women. About one in every four or five women has them. Fibroids are most common in women aged 30 - 40, but can occur at any age. Many women who have fibroids are not aware of them because the growth can remain small and not cause a problem. Some symptoms that may occur include bleeding, irregular periods, menstrual pain, abdominal pain, painful intercourse, constipation, miscarriage and infertility.'
+            ana: 'Uterine fibroids, also called leiomyomas or myomas, are non-cancerous growths that develop in or around the uterus. Many women may not experience symptoms. However, some may have heavy menstrual bleeding, pelvic pain, pressure symptoms or fertility-related concerns.'
         },
         {
             i: 7,
             q: 'What is artificial insemination or IUI?',
-            ana: 'IUI or intra uterine insemination is an in-office procedure that is used to treat a variety of fertility conditions that may include cervical mucus problems, diminished sperm motility and ovulation dysfunction. The procedure involves ovulation monitoring by ultrasound examination, sperm washing and insemination. Sperm washing is done by using protein enhanced mediums and centrifuging - procedures to obtain the best possible motile sperms. The washed sperms are then placed in the uterine cavity for fertilization to occur within the body.'
+            ana: 'IUI (Intrauterine Insemination) is a fertility procedure in which specially prepared sperm are placed directly into the uterus around the time of ovulation. The process generally involves follicular monitoring, sperm preparation and insemination. It may be recommended for selected fertility conditions.'
         },
         {
             i: 8,
-            q: 'What is in vitro fertilization (IVF) or Test Tube baby?',
-            ana: 'It is one of the many treatment options available to infertile couples. In Vitro means "in glass" and refers to the fact that fertilization takes place outside of the womans body. IVF makes it possible to combine sperm and eggs in a laboratory for a baby that is genetically related to one or both partners. The fertilization of eggs and sperms are done in the laboratory resulting in an embryo.'
+            q: 'What is In Vitro Fertilization (IVF) or Test Tube Baby?',
+            ana: 'IVF (In Vitro Fertilization) is an assisted reproductive technique in which eggs are collected from the ovaries and fertilized with sperm in a laboratory. The resulting embryo may then be transferred into the uterus. IVF is one of the fertility options available to couples, depending on their individual medical circumstances.'
         },
         {
             i: 9,
-            q: 'Can the IVF cycle be cancelled during a treatment cycle ?',
-            ana: 'The aim of incentive monitoring program is to obtain a good number of healthy mature eggs. Thus if the cycle is unsatisfactory, it may be cancelled at any stage.'
+            q: 'Can an IVF cycle be cancelled during treatment?',
+            ana: 'Yes. An IVF cycle may occasionally need to be cancelled if the response to ovarian stimulation is unsatisfactory or if certain medical concerns arise. The decision is made by the fertility specialist after evaluating the patient’s response and overall clinical condition.'
         },
         {
             i: 10,
-            q: 'What is the time required for IUI/IVF treatment?',
-            ana: 'IUI treatment is short and requires 2-5 visits during the follicular monitoring prior to IUI, after IUI patient can go home and take a 14 days general rest before a pregnancy test is done.'
+            q: 'How much time is required for IUI or IVF?',
+            ana: 'IUI generally involves follicular monitoring over several days, followed by insemination around ovulation. IVF usually takes several weeks, including ovarian stimulation, egg retrieval, fertilization and embryo transfer or freezing. The exact duration varies depending on the individual treatment plan.'
         },
-    ]
+    ];
+
+    const handleOpen = (id) => {
+        setOpen(open === id ? null : id);
+    };
+
+    const filteredQuestions = qna.filter((item) =>
+        item.q.toLowerCase().includes(search.toLowerCase()) ||
+        item.ana.toLowerCase().includes(search.toLowerCase())
+    );
 
     return (
-        <>
-            <h1 className="text-center font-medium my-10 text-5xl  mt-10 font-asap text-rose-700 ">Frequently Asked Questions</h1>
-            <div className=" text-center m-auto rounded-3xl faq" >
-                {qna.map((ind, k) => (
-                    <Accordion key={k} className="text-justify px-4 hover:bg-zinc-50" data-aos='fade-up' open={open === ind.i} icon={<Icon id={ind.i} open={open} />}>
-                        <AccordionHeader className="text-sm md:text-md py-3" onClick={() => handleOpen(ind.i)}>{ind.q}</AccordionHeader>
-                        <AccordionBody >
-                            {ind.ana}
-                        </AccordionBody>
-                    </Accordion>
-                ))
-                }
+        <section
+            id="faq"
+            className="relative w-full bg-gray-50 py-16 md:py-24 overflow-hidden"
+        >
+
+            <div className="max-w-5xl mx-auto px-5 md:px-8">
+
+                {/* Heading */}
+                <div className="text-center mb-10 md:mb-14">
+
+                    <span className="inline-block text-rose-800 text-xs md:text-sm font-bold uppercase tracking-[0.25em] mb-4">
+                        Got Questions?
+                    </span>
+
+                    <h2 className="text-3xl md:text-5xl font-semibold text-gray-900">
+                        Frequently Asked{' '}
+                        <span className="text-rose-800">
+                            Questions
+                        </span>
+                    </h2>
+
+                    <div className="w-20 h-1 bg-rose-800 rounded-full mx-auto mt-5" />
+
+                    <p className="text-gray-500 text-sm md:text-base max-w-2xl mx-auto mt-5 leading-7">
+                        Find answers to common questions about infertility,
+                        IVF, IUI and women's reproductive health.
+                    </p>
+
+                </div>
+
+                {/* Search */}
+                <div className="max-w-xl mx-auto mb-10">
+
+                    <div className="relative">
+
+                        <FaSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
+
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search your question..."
+                            className="w-full bg-white border border-gray-200 rounded-full py-4 pl-12 pr-5 text-sm text-gray-700 outline-none focus:border-rose-800 focus:ring-4 focus:ring-rose-800/10 transition-all shadow-sm"
+                        />
+
+                    </div>
+
+                </div>
+
+                {/* FAQ List */}
+                <div className="space-y-4">
+
+                    {filteredQuestions.length > 0 ? (
+
+                        filteredQuestions.map((item) => {
+
+                            const isOpen = open === item.i;
+
+                            return (
+                                <div
+                                    key={item.i}
+                                    className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${
+                                        isOpen
+                                            ? 'border-rose-800/30 shadow-lg shadow-rose-900/5'
+                                            : 'border-gray-200 hover:border-rose-800/30 shadow-sm'
+                                    }`}
+                                >
+
+                                    {/* Question */}
+                                    <button
+                                        type="button"
+                                        onClick={() => handleOpen(item.i)}
+                                        aria-expanded={isOpen}
+                                        className="w-full flex items-center justify-between gap-5 px-5 md:px-7 py-5 md:py-6 text-left"
+                                    >
+
+                                        <div className="flex items-center gap-4">
+
+                                            <span className={`hidden sm:flex flex-shrink-0 w-9 h-9 rounded-xl items-center justify-center text-sm font-semibold ${
+                                                isOpen
+                                                    ? 'bg-rose-800 text-white'
+                                                    : 'bg-rose-50 text-rose-800'
+                                            }`}>
+                                                {String(item.i).padStart(2, '0')}
+                                            </span>
+
+                                            <h3 className={`text-sm md:text-base font-semibold leading-6 ${
+                                                isOpen
+                                                    ? 'text-rose-900'
+                                                    : 'text-gray-800'
+                                            }`}>
+                                                {item.q}
+                                            </h3>
+
+                                        </div>
+
+                                        <span className={`flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
+                                            isOpen
+                                                ? 'bg-rose-800 text-white rotate-180'
+                                                : 'bg-gray-100 text-rose-800'
+                                        }`}>
+                                            {isOpen
+                                                ? <FaMinus className="text-xs" />
+                                                : <FaPlus className="text-xs" />
+                                            }
+                                        </span>
+
+                                    </button>
+
+                                    {/* Answer */}
+                                    <div
+                                        className={`grid transition-all duration-300 ease-in-out ${
+                                            isOpen
+                                                ? 'grid-rows-[1fr] opacity-100'
+                                                : 'grid-rows-[0fr] opacity-0'
+                                        }`}
+                                    >
+
+                                        <div className="overflow-hidden">
+
+                                            <div className="px-5 md:px-7 pb-6">
+
+                                                <div className="border-t border-gray-100 pt-5 pl-0 sm:pl-[52px]">
+
+                                                    <p className="text-sm text-gray-600 leading-7 text-justify">
+                                                        {item.ana}
+                                                    </p>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            );
+                        })
+
+                    ) : (
+
+                        <div className="text-center py-12 bg-white rounded-2xl border border-gray-200">
+                            <p className="text-gray-500 text-sm">
+                                No questions found. Please try another search.
+                            </p>
+                        </div>
+
+                    )}
+
+                </div>
+
+                {/* Bottom CTA */}
+                <div className="mt-12 text-center">
+
+                    <p className="text-gray-600 text-sm mb-4">
+                        Still have questions? We're here to help.
+                    </p>
+
+                    <a
+                        href="#contact"
+                        className="inline-flex items-center gap-3 bg-rose-800 text-white px-7 py-3.5 rounded-full text-sm font-semibold shadow-lg shadow-rose-900/15 hover:bg-rose-950 hover:-translate-y-1 transition-all duration-300"
+                    >
+                        Contact Us
+                        <span className="text-lg">→</span>
+                    </a>
+
+                </div>
+
             </div>
 
-            
-        </>
+        </section>
     );
 }
+
+export default FAQ;
