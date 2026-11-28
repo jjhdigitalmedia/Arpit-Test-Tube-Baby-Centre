@@ -248,7 +248,7 @@ function NavigationB() {
     <>
       {/* TOP CONTACT BAR */}
 
-      <div className="hidden lg:flex items-center justify-between gap-4 bg-rose-800 px-6 xl:px-10 py-2">
+      <div className="hidden lg:flex items-center justify-between gap-4 bg-rose-900 px-6 xl:px-10 py-2">
         <div className="flex items-center gap-7">
           <span className="flex items-center text-sm text-white">
             <IoCallOutline className="mr-2 text-lg" />
@@ -482,7 +482,7 @@ function NavigationB() {
 
             <Link
               to="book-appointment"
-              className="whitespace-nowrap rounded-full bg-rose-800 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:bg-rose-900 hover:shadow-md"
+              className="whitespace-nowrap rounded-full bg-rose-900 px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:bg-rose-900 hover:shadow-md"
             >
               Contact Us
             </Link>

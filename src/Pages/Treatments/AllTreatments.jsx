@@ -16,7 +16,7 @@ import TESA from "./TESA";
 import SemenCryopreservation from "./SemenCryopreservation";
 
 import iui from "../../assets/icons/Treatment/iui.png";
-import IVFet from "../../assets/icons/Treatment/IVFet.jpg";
+import IVFet from "../../assets/icons/Treatment/IVFet.png";
 import icsi from "../../assets/icons/Treatment/icsi.png";
 import IMSI from "../../assets/icons/Treatment/IMSI.png";
 import lasehatching from "../../assets/icons/Treatment/lasehatching.png";

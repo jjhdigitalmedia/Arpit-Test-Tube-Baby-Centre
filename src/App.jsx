@@ -24,8 +24,8 @@ function App() {
     74cef0 sky blue color for website
      */}
       <NavigationB />
+      <CurrentRoute /> 
       {/* <div className="">
-        <CurrentRoute />
       </div> */}
         {/* <img src={BreadCrumb} alt="" className='bg-black/50 h-auto' /> */}
       <div className=" fixed top-56 -rotate-90 -ml-20 z-50">

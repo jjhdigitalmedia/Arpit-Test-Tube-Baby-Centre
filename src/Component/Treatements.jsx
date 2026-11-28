@@ -7,7 +7,7 @@ import {
   FiActivity,
 } from "react-icons/fi";
 
-import IVFet from "../assets/icons/Treatment/IVFet.jpg";
+import IVFet from "../assets/icons/Treatment/IVFet.png";
 import iui from "../assets/icons/Treatment/iui.png";
 import icsi from "../assets/icons/Treatment/icsi.png";
 import IMSI from "../assets/icons/Treatment/IMSI.png";
@@ -111,7 +111,7 @@ const Treatements = () => {
               className="group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-rose-900/10 hover:border-rose-200 transition-all duration-300"
             >
               {/* Image Area */}
-              <div className="relative h-36 sm:h-44 md:h-48 bg-gradient-to-br from-[#fff8fa] to-[#f8edf1] flex items-center justify-center p-5 md:p-7 overflow-hidden">
+              <div className="relative h-36 sm:h-44 md:h-48 bg-gradient-to-br from-white to-gray-300 flex items-center justify-center p-5 md:p-7 overflow-hidden">
                 <div className="absolute w-32 h-32 bg-white/70 rounded-full group-hover:scale-125 transition-transform duration-500" />
 
                 <img
