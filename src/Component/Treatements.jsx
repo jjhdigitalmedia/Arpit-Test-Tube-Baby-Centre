@@ -103,7 +103,7 @@ const Treatements = () => {
         </div>
 
         {/* Treatment Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 md:gap-6">
           {TreatmentData.map((treat, index) => (
             <Link
               to={treat.link}
