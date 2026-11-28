@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { FaStethoscope, FaHeartbeat, FaCapsules } from "react-icons/fa";
 import IuiTreatment from "./IuiTreatment";
@@ -130,6 +131,7 @@ const treatmentsData = [
             "Medication management ensures that patients are prescribed the correct drugs at proper dosages, minimizing side effects and maximizing effectiveness.",
     },
 ];
+
 const TreatmentComponent = [
     {
         id: 1,
@@ -199,39 +201,242 @@ const TreatmentComponent = [
 ];
 
 function AllTreatments() {
-    const [selectedTreatment, setSelectedTreatment] = useState(treatmentsData[0]);
+    const [selectedTreatment, setSelectedTreatment] = useState(
+        treatmentsData[0]
+    );
 
     return (
-        <div className="grid mx-auto bg-zinc-50 grid-cols-1 flex-wrap-reverse md:grid-cols-3 gap-6 w-11/12 md:w-4/5 md:p-6 ">
-            <div className="p- rounded-2xl h-fit bg-white shadow-md space-y-4">
-                {treatmentsData.map((treatment) => (
-                    <div
-                        key={treatment.id}
-                        onClick={() => setSelectedTreatment(treatment)}
-                        className={`flex items-start gap-4 p-2 md:p-4
-                          hover:bg-rose-50 cursor-pointer rounded-xl transition-all  ${selectedTreatment.id === treatment.id ? 'bg-rose-50 border-1 border-rose-800' : 'bg-'}`}
-                    >
-                        <img src={treatment.icon} className="w-14 rounded-md" alt="" />
-                        <div>
-                            <h3 className="md:stext-xl font-semibold">{treatment.title}</h3>
-                            <p className="text-gray-600 md:text-md">{treatment.shortDescription}</p>
-                        </div>
-                    </div>
-                ))}
+        <section className="w-full bg-gray-50 py-12 md:py-16">
+
+            {/* Section Heading */}
+            <div className="w-11/12 md:w-4/5 mx-auto mb-10 text-center">
+
+                <span className="inline-block text-rose-900 font-semibold text-sm uppercase tracking-[3px] mb-3">
+                    Fertility Care
+                </span>
+
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-tight">
+                    Advanced Fertility Treatments
+                </h2>
+
+                <p className="text-gray-500 text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+                    Explore our range of fertility treatments and
+                    specialized reproductive care services.
+                </p>
+
             </div>
-           
 
-            {TreatmentComponent.map((treatment) => (
-                treatment.title === selectedTreatment.title ? (
-                    <div
-                        className="col-span-1 bg-white shadow-md md:col-span-2 p-6 rounded-2xl">
-                        {treatment.Comp}
+            {/* Main Treatment Layout */}
+            <div className="w-11/12 md:w-4/5 mx-auto">
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+                    {/* Left Treatment Menu */}
+                    <div className="lg:col-span-4 sticky top-20">
+
+                        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+
+                            {/* Menu Header */}
+                            <div className="bg-rose-900 px-5 py-5 md:px-6">
+
+                                <h3 className="text-xl font-bold text-white">
+                                    Our Treatments
+                                </h3>
+
+                                <p className="text-rose-100/70 text-sm mt-1">
+                                    Select a treatment to explore
+                                </p>
+
+                            </div>
+
+                            {/* Treatment List */}
+                            <div className="flex lg:flex-col gap-3 p-4 overflow-x-auto lg:overflow-x-visible">
+
+                                {treatmentsData.map((treatment) => {
+
+                                    const isActive =
+                                        selectedTreatment.id === treatment.id;
+
+                                    return (
+                                        <button
+                                            key={treatment.id}
+                                            type="button"
+                                            onClick={() =>
+                                                setSelectedTreatment(treatment)
+                                            }
+                                            aria-pressed={isActive}
+                                            className={`
+                                                group flex-shrink-0
+                                                w-64 lg:w-full
+                                                flex items-center gap-3
+                                                p-3 md:p-4
+                                                text-left rounded-xl
+                                                border transition-all duration-300
+                                                ${
+                                                    isActive
+                                                        ? "bg-rose-50 border-rose-900 shadow-sm"
+                                                        : "bg-white border-transparent hover:bg-gray-50 hover:border-gray-200"
+                                                }
+                                            `}
+                                        >
+
+                                            {/* Treatment Image / Icon */}
+                                            <div
+                                                className={`
+                                                    w-14 h-14
+                                                    flex-shrink-0
+                                                    rounded-xl
+                                                    flex items-center justify-center
+                                                    overflow-hidden
+                                                    ${
+                                                        isActive
+                                                            ? "bg-white"
+                                                            : "bg-gray-100"
+                                                    }
+                                                `}
+                                            >
+
+                                                {typeof treatment.icon === "string" ? (
+                                                    <img
+                                                        src={treatment.icon}
+                                                        alt=""
+                                                        className="w-full h-full object-contain p-2"
+                                                    />
+                                                ) : (
+                                                    <div className="text-rose-900 text-2xl">
+                                                        {treatment.icon}
+                                                    </div>
+                                                )}
+
+                                            </div>
+
+                                            {/* Treatment Text */}
+                                            <div className="flex-1 min-w-0">
+
+                                                <h4
+                                                    className={`
+                                                        font-semibold text-sm md:text-base
+                                                        leading-snug
+                                                        ${
+                                                            isActive
+                                                                ? "text-rose-950"
+                                                                : "text-gray-800"
+                                                        }
+                                                    `}
+                                                >
+                                                    {treatment.title}
+                                                </h4>
+
+                                                <p className="text-gray-500 text-xs md:text-sm mt-1 line-clamp-2">
+                                                    {treatment.shortDescription}
+                                                </p>
+
+                                            </div>
+
+                                            {/* Arrow Icon */}
+                                            <svg
+                                                className={`
+                                                    w-5 h-5 flex-shrink-0
+                                                    transition-transform duration-300
+                                                    ${
+                                                        isActive
+                                                            ? "text-rose-900 translate-x-1"
+                                                            : "text-gray-400 group-hover:translate-x-1"
+                                                    }
+                                                `}
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor"
+                                                strokeWidth={2}
+                                            >
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    d="M9 5l7 7-7 7"
+                                                />
+                                            </svg>
+
+                                        </button>
+                                    );
+                                })}
+
+                            </div>
+
+                        </div>
+
                     </div>
-                )
-                    : null
-            ))}
 
-        </div>
+                    {/* Right Treatment Details */}
+                    <div className="lg:col-span-8 min-w-0">
+
+                        {TreatmentComponent.map((treatment) => (
+
+                            treatment.title === selectedTreatment.title ? (
+
+                                <div
+                                    key={treatment.id}
+                                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                                >
+
+                                    {/* Details Header */}
+                                    <div className="px-5 py-6 md:px-8 md:py-7 border-b border-gray-100">
+
+                                        <div className="flex items-center gap-4">
+
+                                            {/* Selected Treatment Icon */}
+                                            <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-rose-50 flex items-center justify-center flex-shrink-0 overflow-hidden">
+
+                                                {typeof selectedTreatment.icon === "string" ? (
+                                                    <img
+                                                        src={selectedTreatment.icon}
+                                                        alt=""
+                                                        className="w-full h-full object-contain p-2"
+                                                    />
+                                                ) : (
+                                                    <div className="text-rose-900 text-2xl">
+                                                        {selectedTreatment.icon}
+                                                    </div>
+                                                )}
+
+                                            </div>
+
+                                            <div className="min-w-0">
+
+                                                <span className="text-rose-900 text-xs font-semibold uppercase tracking-widest">
+                                                    Fertility Treatment
+                                                </span>
+
+                                                <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mt-1 leading-tight">
+                                                    {selectedTreatment.title}
+                                                </h3>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    {/* Existing Treatment Component */}
+                                    <div className="p-4 md:p-8">
+
+                                        {treatment.Comp}
+
+                                    </div>
+
+                                </div>
+
+                            ) : null
+
+                        ))}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
     );
 }
+
 export default AllTreatments;

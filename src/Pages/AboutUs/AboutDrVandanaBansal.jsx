@@ -1,125 +1,218 @@
-import React from 'react'
+import React from "react";
 
 const AboutDrVandanaBansal = ({ data }) => {
-    console.log(data)
-    // const details = [
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg'
-    //     },
-    //     {
-    //         s: 'gg
-    //     },
-    // ]
+    const sections = {
+        introduction: { title: "Introduction", subtitle: "A journey of dedication and service", Component: Introduction },
+        profile: { title: "Profile", subtitle: "Professional profile", Component: Profile },
+        objectives: { title: "Objectives", subtitle: "Purpose, education and advancement", Component: Objectives },
+        research: { title: "Research", subtitle: "Research work and publications", Component: Research },
+        achievements: { title: "Achievements", subtitle: "Milestones and professional achievements", Component: Achievements },
+        awards: { title: "Awards & Recognition", subtitle: "Honours and recognition", Component: Awards },
+        membership: { title: "Memberships", subtitle: "Professional associations", Component: Membership },
+        nationalconference: { title: "National Conferences", subtitle: "Academic participation and learning", Component: NationalConference },
+        internationalconference: { title: "International Conferences", subtitle: "Global academic participation", Component: InternationalConference },
+        workshop: { title: "Workshops", subtitle: "Workshops and professional initiatives", Component: Workshop },
+        otherachievements: { title: "Other Achievements", subtitle: "Additional contributions and initiatives", Component: OtherAchievements },
+        visits: { title: "Visits", subtitle: "Distinguished visits", Component: Visits },
+    };
+
+    const current = sections[data];
+    const Content = current?.Component;
+
     return (
-        <>
-            {
-                data === 'introduction' ? (
-                    <div>
-                        <Introduction />
-                    </div>
-                ) :
-                    data === 'profile' ? (
-                        <div>
-                            <Profile />
-                        </div>
-                    ) :
+        <section className="vandana-profile">
+            <style>{`
+                .vandana-profile {
+                    --vb-primary: #9d174d;
+                    --vb-primary-dark: #831843;
+                    --vb-ink: #29252a;
+                    --vb-muted: #68616a;
+                    --vb-line: #eee5e9;
+                    width: 100%;
+                    color: var(--vb-ink);
+                    font-family: inherit;
+                }
+                .vandana-profile__hero {
+                    position: relative;
+                    overflow: hidden;
+                    display: flex;
+                    align-items: center;
+                    gap: 18px;
+                    margin-bottom: 26px;
+                    padding: clamp(22px, 4vw, 34px);
+                    border: 1px solid #f0dfe7;
+                    border-radius: 22px;
+                    background: linear-gradient(115deg, #fff 0%, #fff8fb 72%, #fbedf3 100%);
+                }
+                .vandana-profile__mark {
+                    display: grid;
+                    place-items: center;
+                    flex: 0 0 58px;
+                    width: 58px;
+                    height: 58px;
+                    border-radius: 17px;
+                    color: #fff;
+                    background: var(--vb-primary);
+                    box-shadow: 0 8px 22px rgba(157, 23, 77, .18);
+                    font-size: 25px;
+                    font-weight: 700;
+                }
+                .vandana-profile__eyebrow {
+                    margin: 0 0 5px;
+                    color: var(--vb-primary);
+                    font-size: 11px;
+                    font-weight: 800;
+                    letter-spacing: .16em;
+                    text-transform: uppercase;
+                }
+                .vandana-profile__title {
+                    margin: 0;
+                    color: #29212a;
+                    font-size: clamp(23px, 3.2vw, 34px);
+                    font-weight: 750;
+                    line-height: 1.2;
+                    letter-spacing: -.025em;
+                }
+                .vandana-profile__subtitle {
+                    margin: 8px 0 0;
+                    color: var(--vb-muted);
+                    font-size: 14px;
+                    line-height: 1.6;
+                }
+                .vandana-profile__content {
+                    min-width: 0;
+                    padding: clamp(20px, 3.5vw, 36px);
+                    border: 1px solid #eee8eb;
+                    border-radius: 20px;
+                    background: #fff;
+                    box-shadow: 0 12px 35px rgba(44, 20, 32, .045);
+                }
+                .vandana-profile__content h1 {
+                    margin: 0 0 22px !important;
+                    padding: 0 0 15px;
+                    border-bottom: 1px solid var(--vb-line);
+                    color: var(--vb-primary-dark);
+                    font-size: clamp(22px, 2.8vw, 29px) !important;
+                    font-weight: 750 !important;
+                    line-height: 1.3;
+                }
+                .vandana-profile__content h2 {
+                    margin: 28px 0 14px;
+                    color: var(--vb-primary-dark);
+                    font-size: 20px;
+                    font-weight: 700;
+                }
+                .vandana-profile__content h3 {
+                    margin: 24px 0 12px;
+                    color: var(--vb-primary-dark);
+                    font-size: 17px;
+                    font-weight: 700;
+                }
+                .vandana-profile__content p {
+                    margin: 0 0 17px !important;
+                    color: #514b52;
+                    font-size: 15px;
+                    line-height: 1.9;
+                    overflow-wrap: anywhere;
+                }
+                .vandana-profile__content ul,
+                .vandana-profile__content ol {
+                    margin: 0 0 22px;
+                    padding-left: 1.35rem;
+                }
+                .vandana-profile__content li {
+                    margin: 0 0 11px;
+                    padding-left: 4px;
+                    color: #514b52;
+                    font-size: 14.5px;
+                    line-height: 1.8;
+                }
+                .vandana-profile__content li::marker {
+                    color: var(--vb-primary);
+                }
+                .vandana-profile__content table {
+                    width: 100%;
+                    border-collapse: separate;
+                    border-spacing: 0;
+                    overflow: hidden;
+                    border: 1px solid var(--vb-line);
+                    border-radius: 12px;
+                }
+                .vandana-profile__content th {
+                    padding: 13px 15px;
+                    color: #fff;
+                    background: var(--vb-primary);
+                    text-align: left;
+                    font-weight: 700;
+                }
+                .vandana-profile__content td {
+                    padding: 12px 15px;
+                    border-top: 1px solid var(--vb-line);
+                    color: #514b52;
+                    vertical-align: top;
+                }
+                .vandana-profile__content tr:nth-child(even) td {
+                    background: #fff8fb;
+                }
+                @media (max-width: 640px) {
+                    .vandana-profile__hero {
+                        gap: 13px;
+                        margin-bottom: 16px;
+                        padding: 19px;
+                        border-radius: 16px;
+                    }
+                    .vandana-profile__mark {
+                        flex-basis: 45px;
+                        width: 45px;
+                        height: 45px;
+                        border-radius: 13px;
+                        font-size: 20px;
+                    }
+                    .vandana-profile__content {
+                        padding: 20px 17px;
+                        border-radius: 16px;
+                    }
+                    .vandana-profile__content p,
+                    .vandana-profile__content li {
+                        font-size: 14px;
+                        line-height: 1.75;
+                    }
+                    .vandana-profile__content table {
+                        display: block;
+                        overflow-x: auto;
+                        white-space: nowrap;
+                    }
+                }
+            `}</style>
 
-                        data === 'objectives' ? (
-                            <div>
-                                <Objectives />
-                            </div>
-                        ) :
-                            data === 'research' ? (
-                                <div>
-                                    <Research />
-                                </div>
-                            ) :
-                                data === 'achievements' ? (
-                                    <div>
-                                        <Achievements />
-                                    </div>
-                                ) :
-                                    data === 'awards' ? (
-                                        <div>
-                                            <Awards />
-                                        </div>
-                                    ) :
-                                        data === 'membership' ? (
-                                            <div>
-                                                <Membership />
-                                            </div>
-                                        ) :
-                                            data === 'nationalconference' ? (
-                                                <div>
-                                                    <NationalConference />
-                                                </div>
-                                            ) :
-                                                data === 'internationalconference' ? (
-                                                    <div>
-                                                        <InternationalConference />
-                                                    </div>
-                                                ) :
-                                                    data === 'workshop' ? (
-                                                        <div>
-                                                            <Workshop />
-                                                        </div>
-                                                    ) :
-                                                        data === 'otherachievements' ? (
-                                                            <div>
-                                                                <OtherAchievements />
-                                                            </div>
-                                                        ) :
-                                                            data === 'visits' ? (
-                                                                <div>
-                                                                    <Visits />
-                                                                </div>
-                                                            ) :
-                                                                (
-                                                                    <div>
-                                                                        <p className='my-2'>Meet Dr. Vandana Bansal</p>
-                                                                    </div>
-                                                                )
-            }
+            <header className="vandana-profile__hero">
+                <div className="vandana-profile__mark" aria-hidden="true">VB</div>
+                <div>
+                    <p className="vandana-profile__eyebrow">Professional Profile</p>
+                    <h2 className="vandana-profile__title">
+                        {current?.title || "Dr. Vandana Bansal"}
+                    </h2>
+                    <p className="vandana-profile__subtitle">
+                        {current?.subtitle || "Meet Dr. Vandana Bansal"}
+                    </p>
+                </div>
+            </header>
 
-        </>
+            <div className="vandana-profile__content">
+                {Content ? <Content /> : <p className="my-2">Meet Dr. Vandana Bansal</p>}
+            </div>
+        </section>
+    );
+};
 
-
-
-    )
-}
-
-export default AboutDrVandanaBansal
+export default AboutDrVandanaBansal;
 
 const Introduction = () => {
     return (
         <>
             <h1 className='text-2xl font-semibold my-3'>Introduction of Dr vandana Bansal inside a component</h1>
             <p className='my-3'>
-                DR. VANDANA BANSAL – MBBS, DGO, MS, D.Phil (Gold Medalist) FCGP is one of the renowned and Senior Gynaecologists and Obstetricians of the state of Uttar Pradesh. She is specialized in Laparoscopy and Hysteroscopic Surgery – since 18 years. Besided, she is Director of 500-bedded, multi-speciality Jeevan Jyoti Hospital, Arpit Test Tube Baby Centre & Vandana Women’s Hospital Allahabad. Jeevan Jyoti Hospital has completed 25th years in Oct-2013 Silver Jubilee celebration.
+                DR. VANDANA BANSAL – MBBS, DGO, MS, D.Phil (Gold Medalist) FCGP is one of the renowned and Senior Gynaecologists and Obstetricians of the state of Uttar Pradesh. She is specialized in Laparoscopy and Hysteroscopic Surgery – since 18 years. Besided, she is Director of 100-bedded, multi-speciality Jeevan Jyoti Hospital, Arpit Test Tube Baby Centre & Vandana Women’s Hospital Allahabad. Jeevan Jyoti Hospital has completed 25th years in Oct-2013 Silver Jubilee celebration.
             </p>
             <p className='my-3'>
                 The old adage “every big success has a small beginning” is what that truly defines the unflagging efforts of the doctor couple who disowned the proverbial status of ‘born with silver spoon’ and nestled in one of the oldest religious and historical cities-Allahabad to ‘serve the poor’.
@@ -146,7 +239,7 @@ const Profile = () => {
 
             </p>
             <p className='my-3'>
-                Their sheer hard work and determination finally bore the results with world class 500 bed Jeevan Jyoti Hospital and Arpit Test Tube Baby Center, the brain child of infertility expert and senior gynaecologist Dr. Vandana S. Bansal and laparoscopic surgeon Dr. A.K. Bansal. The duo has made the Arpit Test Tube Baby Center, a pet word for every woman who wants a baby. With international success rate, around 3,000 couples have so far been returned from the center with a smile on their faces and baby in their lap within the span of 13 years. The center has patients coming from Gulf Countries, Middle East and European countries.
+                Their sheer hard work and determination finally bore the results with world class 100 bed Jeevan Jyoti Hospital and Arpit Test Tube Baby Center, the brain child of infertility expert and senior gynaecologist Dr. Vandana S. Bansal and laparoscopic surgeon Dr. A.K. Bansal. The duo has made the Arpit Test Tube Baby Center, a pet word for every woman who wants a baby. With international success rate, around 3,000 couples have so far been returned from the center with a smile on their faces and baby in their lap within the span of 13 years. The center has patients coming from Gulf Countries, Middle East and European countries.
             </p>
             <p className='my-3'>
                 Guru Gobind Singh Memorial “Vandana Women’s Superspecialty Hospital” Arpit International Fertility Institute & Test Tube Baby Centre in Allahabad, a new venture of the Jeevan Jyoti Group has been setup under the active supervision of Dr. Vandana Bansal. Updating with advancements in the field, the couple do not miss any national or international seminar and have also organized a good number of international and national seminars on various aspects of medical sciences.

@@ -80,15 +80,15 @@ const About = () => {
                     </p>
 
                     <div className="flex flex-wrap gap-3 mt-7">
-                        <span className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 text-xs md:text-sm font-medium">
+                        <span className="px-4 py-2 rounded-full bg-gray-50 text-rose-800 text-xs md:text-sm font-medium">
                             IVF & Infertility
                         </span>
 
-                        <span className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 text-xs md:text-sm font-medium">
+                        <span className="px-4 py-2 rounded-full bg-gray-50 text-rose-800 text-xs md:text-sm font-medium">
                             Laparoscopic Surgery
                         </span>
 
-                        <span className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 text-xs md:text-sm font-medium">
+                        <span className="px-4 py-2 rounded-full bg-gray-50 text-rose-800 text-xs md:text-sm font-medium">
                             High-Risk Pregnancy
                         </span>
                     </div>
